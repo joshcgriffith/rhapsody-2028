@@ -162,6 +162,27 @@ details.dayrow summary{min-height:56px;padding:10px 12px}
 .dayrow .dt span{display:block;font-size:13.5px;color:var(--soft)}
 .searow{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px 12px;min-height:56px;border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
 .early{color:var(--warn);font-weight:700}
+
+.tl>li.flightday{display:block;padding:12px 0}
+.flightday-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px}
+.flightday-head .d{margin:0}
+.flightcard{box-sizing:border-box;width:100%;margin:8px 0;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--airline);border-radius:14px;box-shadow:var(--shadow);color:var(--ink);overflow-wrap:normal}
+.fc-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:15px;line-height:1.3}
+.fc-head strong{font-weight:750;flex:1 1 120px;min-width:0}
+.fc-icon{color:var(--airline);font-size:18px}
+.fc-duration{background:var(--bluebg);color:var(--ink);border-radius:20px;padding:4px 9px;font-size:14px;font-weight:750;white-space:nowrap;margin-left:auto}
+.fc-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.fc-end{min-width:0}
+.fc-to{text-align:right}
+.fc-time{font-size:21px;font-weight:750;line-height:1.2;letter-spacing:-.3px}
+.fc-airport{font-size:13px;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}
+.fc-date{font-size:12px;line-height:1.35;color:var(--soft);margin-top:3px}
+.fc-arrow{color:var(--airline);font-size:19px;font-weight:700}
+.fc-stops{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.35;font-weight:600}
+.flightday>.when{display:block;margin-top:7px;font-size:13px;line-height:1.45}
+.fc-alt{margin-top:6px}
+.fc-alt>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--blue);padding:6px 0}
+@media(max-width:360px){.flightcard{padding:9px 9px}.fc-time{font-size:18px}.fc-date{font-size:11px}.fc-route{gap:4px}}
 </style></head>
 <body><div class="wrap">
 
@@ -529,6 +550,12 @@ details.dayrow summary{min-height:56px;padding:10px 12px}
   function $(id){ return document.getElementById(id); }
   function money(n){ return '$' + n.toLocaleString('en-US'); }
 
+  var flightCards = {"fly": {"Tue May 30": "<div class=\"flightcard\" style=\"--airline:#c34f5c\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>Delta<\/strong><span class=\"fc-duration\">≈ 4h 23m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">12:00 PM<\/div><div class=\"fc-airport\"><b>TYS<\/b> · Knoxville<\/div><div class=\"fc-date\">Tue May 30 · local ET<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">4:23 PM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Tue May 30 · local ET<\/div><\/div><\/div><div class=\"fc-stops\">1 stop · Atlanta, layover time not listed<\/div><\/div>", "Wed May 31": "<div class=\"flightcard\" style=\"--airline:#c34f5c\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>Delta<\/strong><span class=\"fc-duration\">≈ 9h 35m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">3:05 PM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Wed May 31 · local ET<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">7:40 AM<\/div><div class=\"fc-airport\"><b>ATH<\/b> · Athens<\/div><div class=\"fc-date\">Thu Jun 1 · local UTC+3<\/div><\/div><\/div><div class=\"fc-stops\">Nonstop<\/div><\/div>", "Sat Jun 10": "<div class=\"flightcard\" style=\"--airline:#b64f61\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>American Airlines<\/strong><span class=\"fc-duration\">≈ 10h 15m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">12:00 PM<\/div><div class=\"fc-airport\"><b>ATH<\/b> · Athens<\/div><div class=\"fc-date\">Sat Jun 10 · local UTC+3<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">3:15 PM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Sat Jun 10 · local ET<\/div><\/div><\/div><div class=\"fc-stops\">Nonstop<\/div><\/div>", "Sun Jun 11": "<div class=\"flightcard\" style=\"--airline:#b64f61\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>American Airlines<\/strong><span class=\"fc-duration\">≈ 4h 06m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">6:30 AM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Sun Jun 11 · local ET<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">10:36 AM<\/div><div class=\"fc-airport\"><b>TYS<\/b> · Knoxville<\/div><div class=\"fc-date\">Sun Jun 11 · local ET<\/div><\/div><\/div><div class=\"fc-stops\">1 stop · Charlotte, layover time not listed<\/div><\/div>"}, "ice": {"Sat May 27": "<div class=\"flightcard\" style=\"--airline:#b64f61\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>American Airlines<\/strong><span class=\"fc-duration\">≈ 10h 15m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">6:30 PM<\/div><div class=\"fc-airport\"><b>TYS<\/b> · Knoxville<\/div><div class=\"fc-date\">Sat May 27 · local ET<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">8:45 AM<\/div><div class=\"fc-airport\"><b>KEF<\/b> · Keflavik<\/div><div class=\"fc-date\">Sun May 28 · local UTC<\/div><\/div><\/div><div class=\"fc-stops\">1 stop · Philadelphia, layover time not listed<\/div><\/div>", "Wed May 31": "<div class=\"flightcard\" style=\"--airline:#3b589b\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>British Airways<\/strong><span class=\"fc-duration\">≈ 8h 35m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">2:45 PM<\/div><div class=\"fc-airport\"><b>KEF<\/b> · Keflavik<\/div><div class=\"fc-date\">Wed May 31 · local UTC<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">2:20 AM<\/div><div class=\"fc-airport\"><b>ATH<\/b> · Athens<\/div><div class=\"fc-date\">Thu Jun 1 · local UTC+3<\/div><\/div><\/div><div class=\"fc-stops\">1 stop · London, layover time not listed<\/div><\/div>", "Sat Jun 10": "<div class=\"flightcard\" style=\"--airline:#b64f61\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>American Airlines<\/strong><span class=\"fc-duration\">≈ 10h 15m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">12:00 PM<\/div><div class=\"fc-airport\"><b>ATH<\/b> · Athens<\/div><div class=\"fc-date\">Sat Jun 10 · local UTC+3<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">3:15 PM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Sat Jun 10 · local ET<\/div><\/div><\/div><div class=\"fc-stops\">Nonstop<\/div><\/div>", "Sun Jun 11": "<div class=\"flightcard\" style=\"--airline:#b64f61\"><div class=\"fc-head\"><span class=\"fc-icon\" aria-hidden=\"true\">✈<\/span><strong>American Airlines<\/strong><span class=\"fc-duration\">≈ 4h 06m<\/span><\/div><div class=\"fc-route\"><div class=\"fc-end\"><div class=\"fc-time\">6:30 AM<\/div><div class=\"fc-airport\"><b>JFK<\/b> · New York JFK<\/div><div class=\"fc-date\">Sun Jun 11 · local ET<\/div><\/div><span class=\"fc-arrow\" aria-label=\"to\">→<\/span><div class=\"fc-end fc-to\"><div class=\"fc-time\">10:36 AM<\/div><div class=\"fc-airport\"><b>TYS<\/b> · Knoxville<\/div><div class=\"fc-date\">Sun Jun 11 · local ET<\/div><\/div><\/div><div class=\"fc-stops\">1 stop · Charlotte, layover time not listed<\/div><\/div>"}};
+  function travelRow(d, name){
+    var c = flightCards[name] && flightCards[name][d[0]];
+    if (!c) return '<li><span class="d">' + d[0] + '</span><div><b>' + d[1] + '</b><br><span class="when">' + d[2] + '</span></div></li>';
+    return '<li class="flightday"><div class="flightday-head"><span class="d">' + d[0] + '</span><b>' + d[1] + '</b></div>' + c + '<span class="when">' + d[2] + '</span></li>';
+  }
   function setPlan(name){
     var P = plans[name];
     hide();
@@ -567,7 +594,7 @@ details.dayrow summary{min-height:56px;padding:10px 12px}
     $('c-legend').innerHTML = P.parts.map(function(p){ return '<div class="legendrow"><span class="dot" style="background:' + p[2] + '"></span>' + p[0] + ' ~' + money(p[1]) + '</div>'; }).join('');
     $('c-table').innerHTML = P.rows.map(function(r,i){ return '<tr' + (i === P.rows.length-1 ? ' class="total"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
     $('t-breakdown').textContent = P.breakdown;
-    $('travel').innerHTML = travel[name].map(function(d){ return '<li><span class="d">' + d[0] + '</span><div><b>' + d[1] + '</b><br><span class="when">' + d[2] + '</span></div></li>'; }).join('');
+    $('travel').innerHTML = travel[name].map(function(d){ return travelRow(d, name); }).join('');
     $('travel-sub').textContent = P.label + ' · getting there and home';
     $('b-hotels').textContent = P.bhotels;
     $('b-hotelnote').textContent = P.bnote;
