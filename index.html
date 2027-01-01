@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athens, Olympia, Alexandria and Santorini · Rhapsody of the Seas · June 2028 Trip Plan</title>
+<style>
+:root{--bg:#eef6fb;--card:#fff;--ink:#1b2a3a;--soft:#56677a;--line:#d9e4ee;--blue:#1769c2;--bluebg:#e6f1fc;--sun:#ffc93c;--coral:#ff7a59;--sea:#2aa7d6;--sand:#fff4e0;--warn:#a3470a;--warnbg:#fff3e2;--shadow:0 2px 10px rgba(20,50,80,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1620;--card:#16222e;--ink:#e9f0f6;--soft:#9fb0c0;--line:#283848;--blue:#6db3ff;--bluebg:#1b2f44;--sand:#2a2418;--warn:#f5b25a;--warnbg:#2c2214;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+a{color:var(--blue);font-weight:600}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* Hero */
+.hero{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#7cc8f2,#c9ecfb);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1d3d5c,#244e6e)}}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{padding:16px 18px 4px;color:#0d2b45}
+@media (prefers-color-scheme:dark){.hero .txt{color:#f2f8fc}}
+.hero h1{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.2px}
+.hero p{margin:6px 0 0;font-size:15px;font-weight:600;opacity:.85}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.fact .e{font-size:22px;line-height:1}
+.fact b{display:block;font-size:16px;margin-top:4px;line-height:1.2}
+.fact span{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.plan{font-size:14px;color:var(--soft);text-align:center;margin:4px 0 14px}
+
+h2{font-size:19px;margin:22px 4px 8px}
+.hint{font-size:14px;color:var(--soft);margin:0 4px 8px}
+
+/* Journey strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 0;padding:6px 0 10px}
+.step{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;cursor:pointer;min-width:0}
+.cell{display:flex;justify-content:center;align-items:flex-start}
+.cell{position:relative}
+.cell .arrow{position:absolute;right:-7px;top:20px;margin:0;font-size:16px;font-weight:700;color:var(--blue)}
+.step .ico{width:60px;height:60px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow);transition:transform .15s}
+.step[aria-expanded="true"] .ico{border-color:var(--blue);background:var(--bluebg);transform:scale(1.08)}
+.step .lbl{font-size:13px;font-weight:700;line-height:1.15;text-align:center}
+.step .sub{font-size:11.5px;color:var(--soft)}
+.arrow{flex:0 0 auto;align-self:flex-start;margin-top:22px;color:var(--soft);font-size:18px}
+.panel{background:var(--card);border:2px solid var(--blue);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 8px;font-size:18px}
+.panel[hidden]{display:none}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.panel .nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.small-btn{background:var(--bluebg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--blue)}
+
+/* Accordions */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary .e{font-size:26px;line-height:1}
+summary .t{flex:1}
+summary .t b{display:block;font-size:17px}
+summary .t span{display:block;font-size:14px;color:var(--soft)}
+summary .chev{font-size:18px;color:var(--soft);transition:transform .2s}
+details[open] summary .chev{transform:rotate(180deg)}
+.body{padding:0 16px 16px}
+
+/* Cruise calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:74px}
+.day .e{font-size:24px;line-height:1.1}
+.day .n{font-size:12px;font-weight:700}
+.day .w{font-size:11px;color:var(--soft)}
+.day[aria-expanded="true"]{border-color:var(--blue);background:var(--bluebg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:10px 0}
+.dayinfo{margin-top:10px;background:var(--sand);border-radius:14px;padding:12px 14px}
+.dayinfo b{display:block}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-left:4px}
+
+/* Cost */
+.costhead{display:flex;align-items:center;gap:16px}
+.costhead svg{flex:0 0 120px;width:120px;height:120px}
+.costhead .big{font-size:22px;font-weight:800;line-height:1.15}
+.costhead .sm{font-size:14px;color:var(--soft)}
+.legendrow{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td{padding:9px 4px;border-top:1px solid var(--line);font-size:15px}td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+tr.total td{font-weight:800}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+
+/* Booking steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+@media (prefers-color-scheme:dark){.steps .num{color:#0d1620}}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;border-radius:14px;padding:13px 14px;min-height:48px;font-weight:700;margin-top:8px}
+@media (prefers-color-scheme:dark){.btn{color:#0d1620}}
+.btn.alt{background:var(--bluebg);color:var(--blue);border:1px solid var(--line)}
+.when{font-size:14px;color:var(--soft)}
+.links a{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;min-height:48px}
+.links a:first-child{border-top:0}
+.links small{display:block;color:var(--soft);font-weight:400}
+ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
+@media (max-width:360px){.fact b{font-size:14px}.cal{gap:6px}}
+
+/* Plan switch */
+[hidden]{display:none!important}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.switch button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 12px;cursor:pointer;box-shadow:var(--shadow);min-height:44px;line-height:1.25}
+.switch button[aria-pressed="true"]{border-color:var(--blue);background:var(--bluebg)}
+.switch b{display:block;font-size:16px;margin-bottom:4px}
+.switch b:before{content:"○ ";color:var(--soft)}
+.switch [aria-pressed="true"] b:before{content:"✓ ";color:var(--blue)}
+.switch .fl{display:block;font-size:14px;font-weight:700}
+.switch .tot{display:block;font-size:12.5px;color:var(--soft);margin-top:5px}
+.switch .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.strip .cell:nth-child(4n) .arrow{display:none}
+.fijiart{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:10px}
+.panel details{box-shadow:none;margin:12px 0 0}
+.panel details summary{min-height:48px;padding:10px 12px}
+.panel details summary b{font-size:15px}
+.costcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin:10px 0}
+.costcard .costhead svg{width:100px;height:100px;flex-basis:100px}
+@media(max-width:360px){.switch button{padding:9px 8px}.switch b{font-size:14px}.costhead{gap:10px}}
+
+
+/* Trip page extras */
+.callout{background:var(--warnbg);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px}
+.callout b{display:block;margin-bottom:2px}
+.portgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:8px 0}
+.portgrid div{font-size:15px}
+.portgrid .k{display:block;font-size:12.5px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--bluebg);color:var(--blue);margin-left:4px}
+.maplink{display:inline-block;margin-top:6px}
+details.sub{box-shadow:none;margin:10px 0 0}
+details.sub summary{min-height:48px;padding:10px 12px}
+details.sub summary b{font-size:15px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .d{flex:0 0 92px;font-size:13.5px;font-weight:700;color:var(--soft)}
+.big-total{font-size:20px;font-weight:800}
+
+/* Photo carousels */
+.carousel{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--line);margin:2px 0 6px}
+.ctrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ctrack::-webkit-scrollbar{display:none}
+.ctrack img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#1b2a3a;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:0 0 3px}
+.cbtn.prev{left:8px}.cbtn.next{right:8px}
+.cdots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.cdots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.4)}
+.cdots span.on{background:#fff;transform:scale(1.25)}
+.credit{font-size:12px;color:var(--soft);margin:0 0 10px;line-height:1.4}
+.credit a{font-weight:500}
+
+/* Day-by-day with port dropdowns */
+details.dayrow{margin:8px 0;box-shadow:none;background:var(--bg)}
+details.dayrow summary{min-height:56px;padding:10px 12px}
+.dayrow .de{flex:0 0 36px;font-size:26px;line-height:1;text-align:center}
+.dayrow .dt{flex:1;min-width:0}
+.dayrow .dt b{display:block;font-size:16px}
+.dayrow .dt span{display:block;font-size:13.5px;color:var(--soft)}
+.searow{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px 12px;min-height:56px;border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
+.early{color:var(--warn);font-weight:700}
+</style></head>
+<body><div class="wrap">
+
+<header class="hero">
+<div class="txt"><h1>Athens round trip, with Egypt and Santorini</h1><p>Rhapsody of the Seas · June 3–10, 2028 · 7 nights</p></div>
+<svg viewBox="0 0 640 300" role="img" aria-label="A cartoon cruise ship on blue waves, a smiling sun, a little plane, the Parthenon of Athens and a little pyramid">
+  <circle cx="70" cy="66" r="32" fill="#ffd34d"/>
+  <g stroke="#ffd34d" stroke-width="6" stroke-linecap="round">
+    <line x1="70" y1="20" x2="70" y2="9"/><line x1="70" y1="112" x2="70" y2="123"/>
+    <line x1="24" y1="66" x2="13" y2="66"/><line x1="116" y1="66" x2="127" y2="66"/>
+    <line x1="37" y1="33" x2="29" y2="25"/><line x1="103" y1="99" x2="111" y2="107"/>
+    <line x1="37" y1="99" x2="29" y2="107"/><line x1="103" y1="33" x2="111" y2="25"/>
+  </g>
+  <circle cx="60" cy="62" r="3.5" fill="#7a4b00"/><circle cx="80" cy="62" r="3.5" fill="#7a4b00"/>
+  <path d="M60 74 Q70 84 80 74" stroke="#7a4b00" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#ffffff" opacity=".9">
+    <ellipse cx="330" cy="60" rx="38" ry="14"/><ellipse cx="360" cy="52" rx="26" ry="14"/><ellipse cx="302" cy="54" rx="22" ry="11"/>
+  </g>
+  <!-- plane -->
+  <g transform="translate(470 62) rotate(-10)">
+    <ellipse cx="0" cy="0" rx="34" ry="10" fill="#ffffff" stroke="#9bb7cc" stroke-width="2"/>
+    <path d="M-4 -4 L-18 -26 L-8 -26 L12 -4 Z" fill="#4aa3df"/>
+    <path d="M-4 4 L-16 20 L-7 20 L10 4 Z" fill="#4aa3df"/>
+    <path d="M-28 -2 L-38 -16 L-30 -16 L-20 -2 Z" fill="#ff7a59"/>
+    <circle cx="20" cy="-2" r="3" fill="#7cc8f2"/>
+    <path d="M-40 2 q-30 6 -60 0" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/>
+  </g>
+  <!-- parthenon -->
+  <g>
+    <rect x="452" y="214" width="136" height="8" fill="#d9c39a"/>
+    <rect x="458" y="206" width="124" height="8" fill="#e3cfa6"/>
+    <rect x="464" y="198" width="112" height="8" fill="#ead8b2"/>
+    <g fill="#f3e6c8" stroke="#c9b184" stroke-width="1.5">
+      <rect x="470" y="146" width="11" height="52"/><rect x="488" y="146" width="11" height="52"/><rect x="506" y="146" width="11" height="52"/><rect x="524" y="146" width="11" height="52"/><rect x="542" y="146" width="11" height="52"/><rect x="560" y="146" width="11" height="52"/>
+    </g>
+    <rect x="464" y="136" width="112" height="11" fill="#ead8b2" stroke="#c9b184" stroke-width="1.5"/>
+    <path d="M460 136 L520 110 L580 136 Z" fill="#f3e6c8" stroke="#c9b184" stroke-width="1.5"/>
+  </g>
+  <!-- little pyramid -->
+  <g><path d="M596 222 L616 190 L636 222 Z" fill="#e8c98a" stroke="#c2a15f" stroke-width="1.5"/><path d="M616 190 L636 222 L616 222 Z" fill="#d9b46f"/></g>
+  <!-- little palm -->
+  <g><rect x="40" y="170" width="7" height="52" rx="3" fill="#9b6b3c"/><path d="M43 172 q-30 -16 -38 4 q22 -8 38 2 q-6 -22 -26 -26 q18 4 26 20 q6 -24 28 -22 q-20 6 -28 22" fill="#3fae6a"/></g>
+  <!-- water -->
+  <rect x="0" y="222" width="640" height="78" fill="#2aa7d6"/>
+  <path d="M0 236 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#8fd6f0" stroke-width="3" opacity=".8"/>
+  <path d="M0 262 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#8fd6f0" stroke-width="3" opacity=".6"/>
+  <!-- ship -->
+  <g transform="translate(150 118)">
+    <path d="M0 92 L20 118 L190 118 L214 84 L196 92 Z" fill="#1f4f8a"/>
+    <path d="M0 92 L196 92 L214 84 L10 84 Z" fill="#ffffff" stroke="#c7d3de" stroke-width="1.5"/>
+    <rect x="22" y="62" width="160" height="22" rx="4" fill="#ffffff" stroke="#c7d3de" stroke-width="1.5"/>
+    <rect x="40" y="42" width="124" height="20" rx="4" fill="#ffffff" stroke="#c7d3de" stroke-width="1.5"/>
+    <rect x="70" y="24" width="62" height="18" rx="4" fill="#ffffff" stroke="#c7d3de" stroke-width="1.5"/>
+    <rect x="92" y="4" width="16" height="20" rx="3" fill="#1f4f8a"/>
+    <rect x="92" y="4" width="16" height="6" fill="#ffc93c"/>
+    <g fill="#5fb6e6">
+      <circle cx="40" cy="73" r="4"/><circle cx="58" cy="73" r="4"/><circle cx="76" cy="73" r="4"/><circle cx="94" cy="73" r="4"/><circle cx="112" cy="73" r="4"/><circle cx="130" cy="73" r="4"/><circle cx="148" cy="73" r="4"/><circle cx="166" cy="73" r="4"/>
+      <rect x="52" y="48" width="12" height="8" rx="2"/><rect x="72" y="48" width="12" height="8" rx="2"/><rect x="92" y="48" width="12" height="8" rx="2"/><rect x="112" y="48" width="12" height="8" rx="2"/><rect x="132" y="48" width="12" height="8" rx="2"/>
+    </g>
+    <circle cx="196" cy="104" r="4" fill="#bfe6f7"/>
+    <circle cx="40" cy="104" r="3" fill="#ffffff"/><circle cx="56" cy="104" r="3" fill="#ffffff"/>
+    <path d="M40 110 Q48 116 56 110" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+</header>
+
+<div class="facts">
+  <div class="fact"><div class="e">📅</div><b id="f-dates">May 30 – Jun 11</b><span id="f-days">2028 · 13 days</span></div>
+  <div class="fact"><div class="e">💵</div><b id="f-cost">~$2,709</b><span><span id="f-high">up to ~$3,049</span><br>per person</span></div>
+  <div class="fact"><div class="e" id="f-ico">🛏️</div><b id="f-nights">4 nights</b><span id="f-stay">rest stops<br>2 JFK · 2 Athens</span></div>
+</div>
+<p class="plan">A plan — nothing is booked yet. Flight times and prices are June 2027 stand-ins. Tap anything below to see more.</p>
+
+<h2>🗺️ Your journey</h2>
+<div class="switch" role="group" aria-label="Choose your plan">
+  <button type="button" data-plan="fly" aria-pressed="true" aria-label="Plan A: Fly over — split flights about $1,388. Whole trip about $2,709 to $3,049"><b>Plan A: Fly over<span class="sr"> — </span></b><span class="fl">flights about $1,388</span><span class="tot">Whole trip ~$2,709 – $3,049</span></button>
+  <button type="button" data-plan="ice" aria-pressed="false" aria-label="Plan B: Fun stopover in Iceland — flights about $1,589. Whole trip about $3,290 to $3,940"><b>Plan B: Fun stopover in Iceland<span class="sr"> — </span></b><span class="fl">flights about $1,589</span><span class="tot">Whole trip ~$3,290 – $3,940</span></button>
+</div>
+<p class="hint" id="planhint" aria-live="polite"></p>
+<div class="strip" id="strip" role="group" aria-label="Trip stops"></div>
+<section class="panel" id="legpanel" aria-live="polite" hidden></section>
+
+<h2>More details</h2>
+
+<details>
+  <summary><span class="e">🗓️</span><span class="t"><b>Travel days</b><span id="travel-sub">Flights and rest stops</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body"><ol class="tl" id="travel"></ol>
+    <div class="callout"><b>Early flight home</b>The flight from JFK on Sun Jun 11 leaves at <span class="early">6:30 AM ET</span>. With the free hotel shuttle, plan to be up around 4:00 AM. A later flight may cost more; worth checking once 2028 fares open.</div>
+  </div>
+</details>
+
+<details open>
+  <summary><span class="e">🚢</span><span class="t"><b>The cruise, day by day</b><span>Rhapsody of the Seas · 7 nights · tap a port day for photos and tips</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <details class="dayrow"><summary><span class="de" aria-hidden="true">⚓</span><span class="dt"><b>Sat Jun 3 · Athens (Piraeus) · board</b><span>Sails 5:00 PM · dock</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Athens and Piraeus"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/960px-The_Parthenon_in_Athens.jpg" alt="The Parthenon on the Acropolis" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22%2C_2022.jpg/960px-View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22%2C_2022.jpg" alt="The Acropolis seen from Lycabettus Hill" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Athens_Plaka07.jpg/960px-Athens_Plaka07.jpg" alt="A street in the Plaka neighborhood" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Acropolis_and_Acropolis_Museum.jpg/960px-Acropolis_and_Acropolis_Museum.jpg" alt="The Acropolis above the Acropolis Museum" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg">Steve Swayne</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22,_2022.jpg">George E. Koronaios</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Athens_Plaka07.jpg">JFKennedy at English Wikipedia</a> (Public domain) · <a href="https://commons.wikimedia.org/wiki/File:Acropolis_and_Acropolis_Museum.jpg">Martin451</a> (CC BY 3.0), via Wikimedia Commons</p>
+        <div class="portgrid"><div><span class="k">Dock or tender</span>Dock, at the Piraeus cruise terminals</div><div><span class="k">To Athens</span>About 7 mi to the Acropolis, roughly 25–40 min by taxi depending on traffic</div><div><span class="k">Hills</span>The Acropolis is a rocky hill; Plaka below it is gentler</div><div><span class="k">Taxi stand</span>Taxis wait outside the cruise terminals</div></div>
+        <ul class="tips">
+          <li><b>Getting there:</b> take a taxi. Ask to be dropped at the upper Acropolis entrance on the west side, so you start near the top instead of walking up from below.</li>
+          <li><b>Acropolis elevator:</b> there is a lift for visitors with reduced mobility, reached from a separate gate just north of the main entrance. It runs with staff help and can pause in bad weather, so ask at the gate or check ahead. The top is uneven rock, so go slowly.</li>
+          <li><b>Low-walking picks:</b> the Acropolis Museum, which is flat, indoors and air-conditioned, with the Parthenon sculptures · Plaka's old streets, reached by taxi, for a café seat with an Acropolis view · a taxi ride past the old stadium.</li>
+          <li>You're slow in the mornings, so save Athens sightseeing for your rest days before the cruise rather than rushing on arrival.</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Piraeus+cruise+terminal">📍 Piraeus cruise terminal on Google Maps</a> ·
+        <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Piraeus+cruise+terminal&destination=Acropolis+of+Athens&travelmode=driving">🚕 Taxi route to the Acropolis</a>
+      </div>
+    </details>
+    <details class="dayrow"><summary><span class="de" aria-hidden="true">🌴</span><span class="dt"><b>Sun Jun 4 · Olympia (Katakolon)</b><span>9:00 AM – 5:00 PM · usually dock</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Katakolon and Olympia"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Katakolo_esplanade._Pyrgos%2C_Western_Elis%2C_Greece.jpg/960px-Katakolo_esplanade._Pyrgos%2C_Western_Elis%2C_Greece.jpg" alt="The Katakolon waterfront" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Katakolon.jpg/960px-Katakolon.jpg" alt="A cruise ship docked at the Katakolon quay" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Ancient_Olympia%2C_Greece2.jpg/960px-Ancient_Olympia%2C_Greece2.jpg" alt="Columns at ancient Olympia" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Olympia_-_Temple_of_Hera_3.jpg/960px-Olympia_-_Temple_of_Hera_3.jpg" alt="The Temple of Hera at Olympia" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:Katakolo_esplanade._Pyrgos,_Western_Elis,_Greece.jpg">Mstyslav Chernov</a> (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Katakolon.jpg">Ernmuhl at lb.wikipedia</a> (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Ancient_Olympia,_Greece2.jpg">John Karakatsanis from Athens, Greece</a> (CC BY-SA 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Olympia_-_Temple_of_Hera_3.jpg">Matěj Baťha</a> (CC BY-SA 2.5), via Wikimedia Commons</p>
+        <div class="portgrid"><div><span class="k">Dock or tender</span>Usually dock, right at the quay by town</div><div><span class="k">To town</span>About 0.1–0.2 mi, a few minutes' walk to the waterfront street</div><div><span class="k">To Olympia</span>About 21 mi, roughly 40–45 min by taxi, bus or the small tourist train</div><div><span class="k">Hills</span>Katakolon is flat; Olympia is mostly flat with gravel paths</div></div>
+        <ul class="tips">
+          <li><b>Dock note:</b> Royal Caribbean's itinerary data labels this stop "tendered", but Katakolon port guides say ships now dock at the quay. Check the daily program on board.</li>
+          <li><b>Taxi stand:</b> taxis and tour buses wait by the port exit, right by the waterfront.</li>
+          <li><b>Low-walking picks:</b> the flat Katakolon waterfront with cafés and small shops, just off the ship · a taxi or the tourist train to ancient Olympia, then a short, mostly flat walk among the ruins · the Olympia museums, indoors and air-conditioned.</li>
+          <li>Olympia's paths are gravel and can be uneven. Take it slow, and bring water and a hat.</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Katakolon+cruise+port">📍 Katakolon port on Google Maps</a> ·
+        <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Katakolon+cruise+port&destination=Archaeological+Site+of+Olympia&travelmode=driving">🚕 Route to ancient Olympia</a>
+      </div>
+    </details>
+    <div class="searow"><span class="de" aria-hidden="true">🌊</span><span class="dt"><b>Mon Jun 5 · Sea day</b><br><span class="when">Rest day on the way to Egypt.</span></span></div>
+    <details class="dayrow"><summary><span class="de" aria-hidden="true">🌴</span><span class="dt"><b>Tue Jun 6 – Wed Jun 7 · Alexandria, Egypt · overnight</b><span>Arrives Tue 3:00 AM · sails Wed 9:00 PM · dock · about 42 hours</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Alexandria"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Qaitbay_citadel_Alexandria.JPG/960px-Qaitbay_citadel_Alexandria.JPG" alt="Qaitbay Citadel on the Alexandria waterfront" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_citadel_of_qaitbay_with_fishing_boats.jpg/960px-The_citadel_of_qaitbay_with_fishing_boats.jpg" alt="Qaitbay Citadel with fishing boats" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Alexandrina_Library_in_Alexandria%2C_Egypt._03.jpg/960px-Alexandrina_Library_in_Alexandria%2C_Egypt._03.jpg" alt="Inside the Bibliotheca Alexandrina" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Corniche_of_Alexandria.jpg/960px-Corniche_of_Alexandria.jpg" alt="The Alexandria Corniche" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:Qaitbay_citadel_Alexandria.JPG">Wikimedia Commons contributor</a> (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:The_citadel_of_qaitbay_with_fishing_boats.jpg">Amel Esmail</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Alexandrina_Library_in_Alexandria,_Egypt._03.jpg">Azniv Stepanian</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Corniche_of_Alexandria.jpg">Abdelrhman 1990</a> (CC BY-SA 4.0), via Wikimedia Commons</p>
+        <div class="portgrid"><div><span class="k">Dock or tender</span>Dock, overnight</div><div><span class="k">Time in port</span>About 42 hours, Tue 3:00 AM to Wed 9:00 PM</div><div><span class="k">Hills</span>Alexandria is mostly flat</div><div><span class="k">Taxi stand</span>Taxis outside the port gate; agree the fare before you ride</div></div>
+        <div class="callout"><b>Cairo and the Giza pyramids: very tiring</b>The pyramids day trip is about 12–14 hours, with roughly 3 hours each way on the bus, plus heat, crowds and sandy, uneven ground. With neuropathy and low stamina, it's a hard day. The easier choice is to enjoy Alexandria itself.</div>
+        <ul class="tips">
+          <li><b>Easier Alexandria picks by taxi:</b> the Bibliotheca Alexandrina, the modern library, indoors and air-conditioned · Qaitbay Citadel on the harbor, seen from outside or with a short, mostly flat visit · a taxi ride along the Corniche seaside road.</li>
+          <li>The overnight means you can split sightseeing over two relaxed days and rest on board in between.</li>
+          <li>Egypt is conservative, so dress modestly. Carry small Egyptian pound notes for tips, and only drink bottled water.</li>
+          <li>June is hot, around 85°F. Keep insulin in a cooling case and out of the sun.</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Alexandria+cruise+terminal+Egypt">📍 Alexandria cruise port on Google Maps</a> ·
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bibliotheca+Alexandrina">📍 Bibliotheca Alexandrina</a> ·
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Citadel+of+Qaitbay">📍 Qaitbay Citadel</a>
+      </div>
+    </details>
+    <div class="searow"><span class="de" aria-hidden="true">🌊</span><span class="dt"><b>Thu Jun 8 · Sea day</b><br><span class="when">Rest day before Santorini.</span></span></div>
+    <details class="dayrow"><summary><span class="de" aria-hidden="true">🌴</span><span class="dt"><b>Fri Jun 9 · Santorini</b><span>7:00 AM – 8:00 PM · tender · very hilly</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Santorini"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Oia_Santorini_2023.jpg/960px-Oia_Santorini_2023.jpg" alt="Blue domes in Oia, Santorini" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Fira_at_Santorini_%28from_north%29.jpg/960px-Fira_at_Santorini_%28from_north%29.jpg" alt="Fira on the Santorini caldera rim" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Cableway_between_Mesa_Gialos_harbour_and_Fira_-_Santorini_-_Greece.jpg/960px-Cableway_between_Mesa_Gialos_harbour_and_Fira_-_Santorini_-_Greece.jpg" alt="The cable car between the old port and Fira" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Santorini_cruise_ships_in_caldera.jpg/960px-Santorini_cruise_ships_in_caldera.jpg" alt="Cruise ships anchored in the Santorini caldera" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Skigo Wedding Stories</a> (CC BY 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Fira_at_Santorini_(from_north).jpg">Yoo Chung</a> (CC BY-SA 2.5) · <a href="https://commons.wikimedia.org/wiki/File:Cableway_between_Mesa_Gialos_harbour_and_Fira_-_Santorini_-_Greece.jpg">Norbert Nagel</a> (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Santorini_cruise_ships_in_caldera.jpg">Iantomferry</a> (CC BY 3.0), via Wikimedia Commons</p>
+        <div class="portgrid"><div><span class="k">Dock or tender</span>Tender boat to the old port below Fira</div><div><span class="k">Up to Fira</span>Cable car (about 3–5 min ride) or about 580 steps on the donkey path</div><div><span class="k">Hills</span>Very hilly and steep, with steps</div><div><span class="k">Time in port</span>7:00 AM – 8:00 PM, about 13 hours</div></div>
+        <div class="callout"><b>Santorini is the hardest stop for walking</b>You take a tender boat to the old port, then face a long cable car line or about 580 steep steps, shared with donkeys. Lines get long when several ships are in, and the ride back down can mean another wait before the last tender.</div>
+        <ul class="tips">
+          <li><b>Easiest:</b> stay on board. The ship anchors in the caldera, so you get the famous cliff views from the deck, with no tender, lines or steps.</li>
+          <li><b>If you want to go ashore:</b> book a ship excursion with a coach to Oia or the island's sights. Ship tours often land at the Athinios ferry port, where coaches drive up the hill, so you skip the cable car and the steps. Check the excursion details, and ship tours wait if they run late.</li>
+          <li>Skip the donkey path. It's steep, slippery and shared with donkeys.</li>
+          <li>June is hot, around 85°F or more. Bring water, a hat and your insulin cooling case.</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Santorini+Old+Port+Fira">📍 Santorini old port on Google Maps</a> ·
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Oia+Santorini">📍 Oia on Google Maps</a>
+      </div>
+    </details>
+    <details class="dayrow"><summary><span class="de" aria-hidden="true">⚓</span><span class="dt"><b>Sat Jun 10 · Athens (Piraeus) · arrive</b><span>Arrives 5:00 AM · dock</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Athens and Piraeus"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/960px-The_Parthenon_in_Athens.jpg" alt="The Parthenon on the Acropolis" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22%2C_2022.jpg/960px-View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22%2C_2022.jpg" alt="The Acropolis seen from Lycabettus Hill" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Athens_Plaka07.jpg/960px-Athens_Plaka07.jpg" alt="A street in the Plaka neighborhood" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Acropolis_and_Acropolis_Museum.jpg/960px-Acropolis_and_Acropolis_Museum.jpg" alt="The Acropolis above the Acropolis Museum" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg">Steve Swayne</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_of_Athens_from_Mt_Lycabettus_on_April_22,_2022.jpg">George E. Koronaios</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Athens_Plaka07.jpg">JFKennedy at English Wikipedia</a> (Public domain) · <a href="https://commons.wikimedia.org/wiki/File:Acropolis_and_Acropolis_Museum.jpg">Martin451</a> (CC BY 3.0), via Wikimedia Commons</p>
+        <ul class="tips">
+          <li>The ship arrives at 5:00 AM. Take your time getting off, since you're slow in the mornings.</li>
+          <li><b>Plan A and Plan B:</b> taxi to Athens airport, about 30 mi and 40–60 min, for the 12:00 PM American Airlines flight. If leaving the ship early feels rushed, a porter and a taxi make it easy.</li>
+          <li>Athens airport is on the east side of the city, farther than central Athens.</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Piraeus+cruise+terminal&destination=Athens+International+Airport&travelmode=driving">🚕 Taxi route to Athens airport</a>
+      </div>
+    </details>
+    <p class="note">Times are from <a href="https://www.royalcaribbean.com/itinerary/7-night-best-of-greece-egypt-cruise-from-athens-piraeus-on-rhapsody-RH07M937?sailDate=2028-06-03">Royal Caribbean</a> and <a href="https://sailings.directlinecruises.com/cruise/rhapsody-of-the-seas/2028-06-03/7-night-eastern-mediterranean/">Direct Line Cruises</a>. Greece and Egypt are both on UTC+3 in June 2028, so Ship Time and local time should match. See the Ship Time note below.</p>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">🕒</span><span class="t"><b>Ship Time and local time</b><span>Greece and Egypt are on the same clock in June</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <ul class="tips">
+      <li><b>Greece (Athens, Katakolon, Santorini):</b> Eastern European Summer Time (UTC+3), 7 hours ahead of Knoxville.</li>
+      <li><b>Egypt (Alexandria):</b> Egypt brought back daylight saving time in 2023. In 2028 clocks go forward on Apr 28 and back on Oct 26, so in June Egypt is also UTC+3, the same as Greece.</li>
+      <li><b>Ship Time:</b> Royal Caribbean sets Ship Time. With every stop on the same clock, Ship Time should match local time all week, but check the daily program and the gangway sign, and go by Ship Time for all-aboard.</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">💵</span><span class="t"><b>What it costs</b><span id="c-summary">~$2,709 – $3,049 per person · tap for breakdown</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <div class="costhead">
+      <svg viewBox="0 0 42 42" role="img" aria-label="Donut chart of costs">
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" stroke-width="6"/>
+        <circle data-cost="0" cx="21" cy="21" r="15.915" fill="none" stroke="#1769c2" stroke-width="6"/>
+        <circle data-cost="1" cx="21" cy="21" r="15.915" fill="none" stroke="#ff7a59" stroke-width="6"/>
+        <circle data-cost="2" cx="21" cy="21" r="15.915" fill="none" stroke="#ffc93c" stroke-width="6"/>
+        <circle data-cost="3" cx="21" cy="21" r="15.915" fill="none" stroke="#2aa7d6" stroke-width="6"/>
+        <text id="c-donut" x="21" y="22.5" text-anchor="middle" font-size="6" font-weight="700" fill="currentColor">~$2.7k</text>
+      </svg>
+      <div id="c-legend"></div>
+    </div>
+    <details class="sub">
+      <summary><span class="t"><b>See the full cost table</b></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body"><table id="c-table"></table><p class="note" id="t-breakdown"></p></div>
+    </details>
+    <p class="note">Hotel prices are per room, so they're the per-person cost if you travel solo; split them if you share. Plus meals off the ship, taxis, checked bags, excursions, and Greece's climate resilience fee (a few euros per room per night in summer). A balcony on the Rhapsody is $1,591 and an ocean view is $1,091.</p>
+  </div>
+</details>
+
+<details class="ice-only" hidden>
+  <summary><span class="e">🇮🇸</span><span class="t"><b>Plan B: Iceland stopover</b><span>3 nights · May 28–31 · easy, low-walking picks</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Iceland"><div class="ctrack"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/BlueLagoon_Noface.jpg/960px-BlueLagoon_Noface.jpg" alt="The Blue Lagoon geothermal spa" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Erupting_geysir.jpg" alt="Strokkur geyser erupting in the Geysir area" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gullfoss_from_the_Air_%28cropped%29.jpg/960px-Gullfoss_from_the_Air_%28cropped%29.jpg" alt="Gullfoss waterfall from above" loading="lazy" decoding="async" draggable="false"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Hallgrimskirkja_mai_2026.jpg/960px-Hallgrimskirkja_mai_2026.jpg" alt="Hallgrímskirkja church in Reykjavik" loading="lazy" decoding="async" draggable="false"></div><button type="button" class="cbtn prev" aria-label="Previous photo">‹</button><button type="button" class="cbtn next" aria-label="Next photo">›</button><div class="cdots" aria-hidden="true"></div></div><p class="credit">📷 Photos: <a href="https://commons.wikimedia.org/wiki/File:BlueLagoon_Noface.jpg">Prosthetic Head</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Erupting_geysir.jpg">Dieter Schweizer (Obersulm, Germany)</a> (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Gullfoss_from_the_Air_(cropped).jpg">Nickspix</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Hallgrimskirkja_mai_2026.jpg">Steinninn</a> (CC BY 4.0), via Wikimedia Commons</p>
+    <div class="callout"><b>Middle-of-the-night arrival in Athens</b>British Airways lands in Athens at <b>2:20 AM on Thu Jun 1</b>. Prebook the Athens hotel and a taxi from the airport, go straight to bed, and sleep in the next day. Fri Jun 2 is then a full rest day in Athens before the ship sails Sat Jun 3.</div>
+    <ul class="tips">
+      <li><b>Where to stay:</b> Reykjavik, for the harbor, cafés and tours that pick up at downtown hotels, about $180–$300 a night. Or a hotel by the Blue Lagoon, about 15–20 minutes from Keflavik airport, handy for the arrival and departure days, often $300 or more a night.</li>
+      <li><b>Blue Lagoon or Sky Lagoon:</b> a warm geothermal soak with easy entry. The Blue Lagoon is near the airport; Sky Lagoon is in Kópavogur, close to Reykjavik. Book a time slot ahead.</li>
+      <li><b>Golden Circle minibus tour:</b> Þingvellir, Geysir and Gullfoss, mostly viewpoints a short walk from the bus. Pick a small-group tour with hotel pickup, and bring layers, since it can be windy and cool.</li>
+      <li><b>Reykjavik by taxi:</b> the old harbor with its boats and cafés, and Hallgrímskirkja church, whose tower has an elevator to the view.</li>
+      <li><b>Midnight sun:</b> in late May and June it barely gets dark in Iceland, so pack an eye mask for sleep.</li>
+      <li><b>Getting around:</b> Keflavik airport is about 30 mi from Reykjavik, roughly 45–50 minutes by taxi or airport bus. Taxis are easy but pricey.</li>
+      <li><b>Time:</b> Iceland is on UTC+0 all year, 4 hours ahead of Knoxville and 3 hours behind Athens.</li>
+      <li><b>Plugs:</b> Iceland uses Type C/F plugs at 230V, the same as Greece.</li>
+    </ul>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Blue+Lagoon+Iceland">📍 Blue Lagoon on Google Maps</a> ·
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hallgrimskirkja+Reykjavik">📍 Hallgrímskirkja on Google Maps</a> ·
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Reykjavik+Old+Harbour">📍 Reykjavik harbor on Google Maps</a>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">🏨</span><span class="t"><b>Hotels for rest nights</b><span>JFK airport, Athens and Iceland</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <ul class="tips">
+      <li><b>Near JFK, with a free airport shuttle:</b> <a href="https://www.kayak.com/Queens-Hotels-Hampton-Inn-NY-JFK-Jamaica-Queens.64778.ksp">Hampton Inn NY-JFK</a>, free 24-hour shuttle on call and free breakfast, about $160–$230 a night. Fairfield Inn JFK and Marriott JFK also run free shuttles. Most shuttles pick up at the AirTrain's Federal Circle stop.</li>
+      <li><b>Piraeus, near the cruise port:</b> easy for boarding day and the morning you get off, about $80–$140 a night. Athens is about 7 mi away by taxi.</li>
+      <li><b>Central Athens, near the Acropolis:</b> good for a relaxed Acropolis day, with taxis easy to find, about $110–$190 a night.</li>
+      <li class="ice-only" hidden><b>Iceland (Plan B):</b> Reykjavik about $180–$300 a night, or a Blue Lagoon area hotel near Keflavik airport, often $300 or more.</li>
+    </ul>
+    <p class="note" id="hotel-plan-note">Plan A: JFK May 30, Athens Jun 1 and Jun 2, JFK Jun 10.</p>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">✅</span><span class="t"><b>Book in this order</b><span>Cruise first, then flights and hotels</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <ol class="steps">
+      <li><span class="num">1</span><div style="flex:1"><b>The cruise</b> <span class="when">· from $841 inside, taxes included</span>
+        <a class="btn" href="https://www.royalcaribbean.com/itinerary/7-night-best-of-greece-egypt-cruise-from-athens-piraeus-on-rhapsody-RH07M937?sailDate=2028-06-03">Book on Royal Caribbean</a>
+        <a class="btn alt" href="https://sailings.directlinecruises.com/cruise/rhapsody-of-the-seas/2028-06-03/7-night-eastern-mediterranean/">Price check · Direct Line Cruises</a>
+        <a class="btn alt" href="https://gangwaze.com/cruise-lines/royal-caribbean/rhapsody-of-the-seas/2028-06-03/7-nights">Price check · Gangwaze</a></div></li>
+      <li><span class="num">2</span><div style="flex:1"><b>Flights</b> <span class="when">· once 2028 fares open, around mid-2027</span>
+        <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20from%20TYS%20to%20ATH">Compare on Google Flights</a>
+        <p class="note">Book each direction as one ticket through to the end, so a missed connection is the airline's problem.</p></div></li>
+      <li><span class="num">3</span><div style="flex:1"><b id="b-hotels">Hotels for the four rest nights</b>
+        <a class="btn" href="https://www.kayak.com/Queens-Hotels-Hampton-Inn-NY-JFK-Jamaica-Queens.64778.ksp">JFK · Hampton Inn NY-JFK</a>
+        <a class="btn alt" href="https://www.kayak.com/Piraeus-Hotels_Port-of-Piraeus.L8317.28271.hotel.ksp">Athens · hotels near the Piraeus port</a>
+        <p class="note" id="b-hotelnote"></p></div></li>
+      <li><span class="num">4</span><div style="flex:1"><b>Travel permits</b> <span class="when">· before you fly</span>
+        <p class="note">Passport valid for the whole trip. The EU's ETIAS online permit for US visitors was not running yet as of early January 2027; check before booking. US citizens visiting Egypt need a visa, either an e-visa or a visa on arrival; check current rules before you go.</p></div></li>
+    </ol>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">🔗</span><span class="t"><b>All booking links</b><span>Cruise line, price checks, flights, hotels</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body links">
+    <a href="https://www.royalcaribbean.com/itinerary/7-night-best-of-greece-egypt-cruise-from-athens-piraeus-on-rhapsody-RH07M937?sailDate=2028-06-03">Cruise · Royal Caribbean, official<small>Rhapsody of the Seas · Sat Jun 3, 2028 · Athens round trip</small></a>
+    <a href="https://sailings.directlinecruises.com/cruise/rhapsody-of-the-seas/2028-06-03/7-night-eastern-mediterranean/">Price check · Direct Line Cruises<small>$841 inside · $1,091 ocean view · $1,591 balcony, taxes included</small></a>
+    <a href="https://gangwaze.com/cruise-lines/royal-caribbean/rhapsody-of-the-seas/2028-06-03/7-nights">Price check · Gangwaze<small>Shows from $795 inside</small></a>
+    <a href="https://www.google.com/travel/flights">Flights · Google Flights<small>Compare once 2028 fares open</small></a>
+    <a href="https://www.delta.com">Flights · Delta<small>Knoxville to JFK, and JFK to Athens nonstop</small></a>
+    <a href="https://www.aa.com">Flights · American Airlines<small>Athens to JFK nonstop, and Plan B Knoxville to Reykjavik via Philadelphia</small></a>
+    <a class="ice-only" hidden href="https://www.britishairways.com">Flights · British Airways<small>Plan B: Reykjavik to Athens via London</small></a>
+    <a href="https://www.kayak.com/Queens-Hotels-Hampton-Inn-NY-JFK-Jamaica-Queens.64778.ksp">Hotels · Hampton Inn NY-JFK<small>About $160–$230 a night · free airport shuttle</small></a>
+    <a href="https://www.kayak.com/Piraeus-Hotels_Port-of-Piraeus.L8317.28271.hotel.ksp">Hotels · near the Piraeus cruise port<small>About $80–$140 a night</small></a>
+    <a href="https://www.google.com/travel/hotels/Athens">Hotels · central Athens near the Acropolis<small>About $110–$190 a night · easy taxis</small></a>
+    <a class="ice-only" hidden href="https://www.google.com/travel/hotels/Reykjavik">Hotels · Reykjavik (Plan B)<small>About $180–$300 a night</small></a>
+    <a class="ice-only" hidden href="https://www.google.com/travel/hotels/Blue%20Lagoon%20Iceland">Hotels · Blue Lagoon area (Plan B)<small>Near Keflavik airport · often $300 or more a night</small></a>
+  </div>
+</details>
+
+<details>
+  <summary><span class="e">🧳</span><span class="t"><b>Packing and health tips</b><span>Pump, CGM, insulin, CPAP, adapters</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <ul class="tips">
+      <li><b>Carry-on only for supplies:</b> keep your pump, CGM, insulin, glucose tabs, snacks, CPAP and chargers in your carry-on, with extras for delays.</li>
+      <li><b>Pump and CGM:</b> bring spare infusion sets, reservoirs, sensors and a backup meter and strips. Ask your doctor for a travel letter listing your devices and insulin.</li>
+      <li><b>Airport security:</b> tell TSA you wear a pump and CGM. Ask for a hand check instead of the body scanner if your device maker advises it.</li>
+      <li><b>Insulin cooling:</b> June is hot. Santorini and Alexandria are often around 85–90°F. Pack a cooling case for port days, don't put insulin in checked bags, and keep it out of direct sun in taxis.</li>
+      <li><b>Time changes:</b> Greece and Egypt are 7 hours ahead of Knoxville. Plan pump and insulin timing with your doctor before you go.</li>
+      <li><b>CPAP:</b> bring distilled water or check if the ship can provide it, plus an extension cord. Most CPAP machines handle 100–240V, so you only need a plug adapter.</li>
+      <li><b>Adapters:</b> Greece and Egypt both use Type C/F plugs at 230V. Bring a US-to-EU adapter. Pump and CPAP chargers are usually dual voltage, but check the label on each charger for "100–240V".</li>
+      <li><b>Easy days:</b> take taxis instead of long walks, use elevators where there are any, and rest the day you land.</li>
+      <li><b>June weather:</b> hot and sunny, often in the 80s°F. Pack sunscreen, a hat, sunglasses and comfortable shoes with good grip.</li>
+    </ul>
+  </div>
+</details>
+
+<footer>Prepared Jan 1, 2027. Prices and hotel ranges will change by 2028.</footer>
+</div>
+<script>
+(function(){
+  var JFK = '<a href="https://www.kayak.com/Queens-Hotels-Hampton-Inn-NY-JFK-Jamaica-Queens.64778.ksp">JFK airport hotels</a> with free shuttles: Hampton Inn NY-JFK about $160–$230 a night, with free breakfast';
+  var ATH = 'Athens hotels: Piraeus near the cruise port about $80–$140 · central Athens near the Acropolis about $110–$190 a night';
+  var maps = function(q, label){ return '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '">' + label + '</a>'; };
+
+  var flyLegs = [
+    {ico:'🏡', title:'Knoxville · start', html:'<ul><li><b>Tue May 30 · 12:00 PM ET</b> — Delta, TYS → JFK, 1 stop in Atlanta. Lands 4:23 PM ET.</li><li><a href="https://www.delta.com">Delta</a></li></ul>'},
+    {ico:'🗽', title:'JFK · rest stop', html:'<ul><li><b>Tue May 30, evening</b> — Free shuttle to an airport hotel. Rest night.</li><li><b>Wed May 31 · 3:05 PM ET</b> — Delta nonstop, JFK → Athens overnight.</li><li>' + JFK + '</li></ul>'},
+    {ico:'🏛️', title:'Athens · rest stop', html:'<ul><li><b>Thu Jun 1 · 7:40 AM Athens time</b> — Land in Athens. Taxi to your hotel.</li><li><b>Thu Jun 1 and Fri Jun 2</b> — Two rest nights. Easy taxi sightseeing if you feel up to it.</li><li><b>Sat Jun 3, late morning</b> — ' + maps('Piraeus+cruise+terminal','Taxi to the Piraeus cruise terminal') + '.</li><li>' + ATH + '</li></ul>'},
+    {ico:'🚢', title:'Ship · 7 nights', html:'<ul><li><b>Sat Jun 3 · 5:00 PM</b> — Rhapsody of the Seas sails from Piraeus.</li><li>Olympia (Katakolon), an overnight in Alexandria, and Santorini, with 2 sea days.</li><li><b>Sat Jun 10 · 5:00 AM</b> — Back in Piraeus.</li><li>Tap each port day in “The cruise, day by day” below.</li></ul>'},
+    {ico:'🗽', title:'JFK · rest stop', html:'<ul><li><b>Sat Jun 10 · 12:00 PM Athens time</b> — American Airlines nonstop, Athens → JFK. Lands 3:15 PM ET.</li><li>Taxi from the ship to Athens airport. Rest night at a JFK airport hotel.</li><li>' + JFK + '</li></ul>'},
+    {ico:'🏡', title:'Home', html:'<ul><li><b>Sun Jun 11 · <span class="early">6:30 AM ET</span></b> — American Airlines, JFK → TYS via Charlotte. Lands 10:36 AM ET.</li><li>Early start: a later flight may cost more.</li></ul>'}
+  ];
+  var iceLegs = [
+    {ico:'🏡', title:'Knoxville · start', html:'<ul><li><b>Sat May 27 · 6:30 PM ET</b> — American Airlines, TYS → Philadelphia → Reykjavik (KEF), overnight.</li><li><a href="https://www.aa.com">American Airlines</a></li></ul>'},
+    {ico:'🇮🇸', title:'Iceland · 3 nights', html:'<ul><li><b>Sun May 28 · 8:45 AM Iceland time</b> — Land at Keflavik. Taxi or airport bus to your hotel, and rest.</li><li><b>Sun May 28, Mon May 29 and Tue May 30</b> — Three nights. Easy picks: a Blue Lagoon or Sky Lagoon soak, a Golden Circle minibus tour, and the Reykjavik harbor and Hallgrímskirkja by taxi.</li><li><b>Wed May 31 · 2:45 PM Iceland time</b> — British Airways, KEF → London → Athens.</li><li>See “Plan B: Iceland stopover” below for photos and tips.</li></ul>'},
+    {ico:'🏛️', title:'Athens · 2 nights', html:'<ul><li><b>Thu Jun 1 · <span class="early">2:20 AM Athens time</span></b> — Land in Athens. Prebooked taxi to a prebooked hotel, then sleep.</li><li><b>Thu Jun 1</b> — Sleep in after the night arrival. Rest night 1 of 2.</li><li><b>Fri Jun 2</b> — One full rest day in Athens. Rest night 2 of 2.</li><li><b>Sat Jun 3, late morning</b> — ' + maps('Piraeus+cruise+terminal','Taxi to the Piraeus cruise terminal') + '.</li><li>' + ATH + '</li></ul>'},
+    flyLegs[3], flyLegs[4], flyLegs[5]
+  ];
+
+  var travel = {
+    fly:[
+      ['Tue May 30','Knoxville → JFK','Delta 12:00 PM ET, 1 stop in Atlanta, lands 4:23 PM ET · rest night near JFK'],
+      ['Wed May 31','JFK → overnight flight','Delta nonstop 3:05 PM ET to Athens'],
+      ['Thu Jun 1','Arrive Athens 7:40 AM','Rest night 1 of 2'],
+      ['Fri Jun 2','Athens','Rest night 2 of 2'],
+      ['Sat Jun 3','Board Rhapsody of the Seas','Sails 5:00 PM'],
+      ['Sat Jun 10','Athens → JFK','Ship arrives 5:00 AM · American nonstop 12:00 PM Athens time, lands 3:15 PM ET · rest night at JFK'],
+      ['Sun Jun 11','JFK → Knoxville','American 6:30 AM ET via Charlotte, lands 10:36 AM ET · early start']
+    ],
+    ice:[
+      ['Sat May 27','Knoxville → overnight flight','American 6:30 PM ET via Philadelphia to Reykjavik'],
+      ['Sun May 28','Arrive Reykjavik 8:45 AM','Iceland night 1 of 3'],
+      ['Mon May 29','Iceland','Iceland night 2 of 3 · Blue Lagoon or Golden Circle'],
+      ['Tue May 30','Iceland','Iceland night 3 of 3 · Reykjavik by taxi'],
+      ['Wed May 31','Reykjavik → Athens','British Airways 2:45 PM Iceland time via London'],
+      ['Thu Jun 1','Arrive Athens 2:20 AM','Prebooked hotel and taxi · sleep in · Athens night 1 of 2'],
+      ['Fri Jun 2','Athens · full rest day','Athens night 2 of 2'],
+      ['Sat Jun 3','Board Rhapsody of the Seas','Sails 5:00 PM'],
+      ['Sat Jun 10','Athens → JFK','Ship arrives 5:00 AM · American nonstop 12:00 PM Athens time, lands 3:15 PM ET · rest night at JFK'],
+      ['Sun Jun 11','JFK → Knoxville','American 6:30 AM ET via Charlotte, lands 10:36 AM ET · early start']
+    ]
+  };
+
+  var plans = {
+    fly:{
+      legs:flyLegs, dates:'May 30 –<br>Jun 11', days:'2028 · 13 days', ico:'🛏️', nights:'4 nights', stay:'rest stops<br>2 JFK · 2 Athens',
+      hint:'Split flights with rest nights at JFK and in Athens. Tap a stop for details.',
+      parts:[['Cruise',841,'#1769c2'],['Flights',1388,'#ff7a59'],['Hotels',480,'#ffc93c']],
+      rows:[['Cruise, inside cabin, taxes included','$841'],['Flights, round trip (2027 stand-in)','~$1,388'],['Hotels, 4 nights (estimate)','~$480 – $820'],['Total per person','~$2,709 – $3,049']],
+      lo:2709, hi:3049, breakdown:'Hotels: 1 night at JFK on the way out, 2 in Athens, and 1 at JFK on the way home.',
+      stops:[['🏡','Knoxville','Tue May 30'],['🗽','JFK','Rest'],['🏛️','Athens','2 nights'],['🚢','Ship','7 nights'],['🗽','JFK','Rest'],['🏡','Home','Sun Jun 11']],
+      hotels:'Plan A: JFK May 30, Athens Jun 1 and Jun 2, JFK Jun 10.', bnote:'Book JFK May 30, Athens Jun 1 and Jun 2, and JFK Jun 10.', bhotels:'Hotels for the four rest nights', label:'Plan A: Fly over'
+    },
+    ice:{
+      legs:iceLegs, dates:'May 27 –<br>Jun 11', days:'2028 · 16 days', ico:'🇮🇸', nights:'6 nights', stay:'rest stops<br>3 Iceland · 2 Athens · 1 JFK',
+      hint:'Fly through Iceland for a fun 3-night stopover, then on to Athens. Tap a stop for details.',
+      parts:[['Cruise',841,'#1769c2'],['Flights',1589,'#ff7a59'],['Hotels',860,'#ffc93c']],
+      rows:[['Cruise, inside cabin, taxes included','$841'],['Flights, round trip with Iceland stopover (2027 stand-in)','~$1,589'],['Hotels, 6 nights (estimate)','~$860 – $1,510'],['Total per person','~$3,290 – $3,940']],
+      lo:3290, hi:3940, breakdown:'Hotels: 3 nights in Iceland, 2 in Athens, and 1 at JFK on the way home. Flights are about $200 more than Plan A.',
+      stops:[['🏡','Knoxville','Sat May 27'],['🇮🇸','Iceland','3 nights'],['🏛️','Athens','2 nights'],['🚢','Ship','7 nights'],['🗽','JFK','Rest'],['🏡','Home','Sun Jun 11']],
+      hotels:'Plan B: Iceland May 28, 29 and 30, Athens Jun 1 and Jun 2, JFK Jun 10.', bnote:'Book Iceland May 28–30, Athens Jun 1 and Jun 2 (tell the hotel about the 2:20 AM arrival), and JFK Jun 10.', bhotels:'Hotels for the six rest nights', label:'Plan B: Fun stopover in Iceland'
+    }
+  };
+
+  var panel = document.getElementById('legpanel');
+  var strip = document.getElementById('strip');
+  var steps = [], legs = [], current = -1;
+  function $(id){ return document.getElementById(id); }
+  function money(n){ return '$' + n.toLocaleString('en-US'); }
+
+  function setPlan(name){
+    var P = plans[name];
+    hide();
+    legs = P.legs;
+    var stops = P.stops;
+    strip.innerHTML = stops.map(function(s,i){
+      return '<div class="cell"><button class="step" data-step="' + i + '" aria-expanded="false" aria-controls="legpanel"><span class="ico" aria-hidden="true">' + s[0] + '</span><span class="lbl">' + s[1] + '</span><span class="sub">' + s[2] + '</span></button>' +
+        (i < stops.length-1 ? '<span class="arrow" aria-hidden="true">→</span>' : '') + '</div>';
+    }).join('');
+    steps = Array.prototype.slice.call(strip.querySelectorAll('.step'));
+    steps.forEach(function(s){ s.addEventListener('click', function(){ show(+s.dataset.step); }); });
+
+    $('f-dates').innerHTML = P.dates;
+    $('f-days').textContent = P.days;
+    $('f-cost').textContent = '~' + money(P.lo);
+    $('f-high').textContent = 'up to ~' + money(P.hi);
+    $('f-ico').textContent = P.ico;
+    $('f-nights').textContent = P.nights;
+    $('f-stay').innerHTML = P.stay;
+    $('planhint').textContent = P.hint;
+    $('c-summary').textContent = '~' + money(P.lo) + ' – ' + money(P.hi) + ' per person · tap for breakdown';
+
+    var total = P.parts.reduce(function(a,p){ return a + p[1]; }, 0);
+    var offset = 25;
+    for (var i = 0; i < 4; i++){
+      var c = document.querySelector('[data-cost="' + i + '"]');
+      if (i < P.parts.length){
+        var pct = P.parts[i][1] / total * 100;
+        c.setAttribute('stroke-dasharray', pct.toFixed(2) + ' ' + (100-pct).toFixed(2));
+        c.setAttribute('stroke-dashoffset', offset.toFixed(2));
+        c.style.display = '';
+        offset -= pct;
+      } else { c.style.display = 'none'; }
+    }
+    $('c-donut').textContent = '~$' + (P.lo/1000).toFixed(1) + 'k';
+    $('c-legend').innerHTML = P.parts.map(function(p){ return '<div class="legendrow"><span class="dot" style="background:' + p[2] + '"></span>' + p[0] + ' ~' + money(p[1]) + '</div>'; }).join('');
+    $('c-table').innerHTML = P.rows.map(function(r,i){ return '<tr' + (i === P.rows.length-1 ? ' class="total"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+    $('t-breakdown').textContent = P.breakdown;
+    $('travel').innerHTML = travel[name].map(function(d){ return '<li><span class="d">' + d[0] + '</span><div><b>' + d[1] + '</b><br><span class="when">' + d[2] + '</span></div></li>'; }).join('');
+    $('travel-sub').textContent = P.label + ' · getting there and home';
+    $('b-hotels').textContent = P.bhotels;
+    $('b-hotelnote').textContent = P.bnote;
+    $('hotel-plan-note').textContent = P.hotels;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.ice-only'),function(el){ el.hidden = name !== 'ice'; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'),function(el){ el.setAttribute('aria-pressed', el.dataset.plan === name ? 'true' : 'false'); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'),function(b){
+    b.addEventListener('click',function(){ setPlan(b.dataset.plan); });
+  });
+
+  function show(i){
+    if (i === current) { hide(); return; }
+    current = i;
+    steps.forEach(function(s, k){ s.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+    var L = legs[i];
+    panel.innerHTML = '<h3>' + L.ico + ' ' + L.title + '</h3>' + L.html +
+      '<div class="nav">' +
+      (i > 0 ? '<button class="small-btn" data-go="' + (i-1) + '">‹ Previous</button>' : '<span></span>') +
+      (i < legs.length-1 ? '<button class="small-btn" data-go="' + (i+1) + '">Next ›</button>' : '<button class="small-btn" data-go="-1">Close</button>') +
+      '</div>';
+    panel.hidden = false;
+  }
+  function hide(){
+    current = -1; panel.hidden = true;
+    steps.forEach(function(s){ s.setAttribute('aria-expanded', 'false'); });
+  }
+  panel.addEventListener('click', function(e){
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = +b.dataset.go;
+    if (g < 0) { hide(); steps[steps.length-1].focus(); return; }
+    current = -1; show(g); steps[g].scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  });
+
+  setPlan('fly');
+})();
+</script>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function(c){
+    var track = c.querySelector('.ctrack'), dots = c.querySelector('.cdots');
+    var n = track.children.length, idx = 0;
+    for (var i = 0; i < n; i++){ var d = document.createElement('span'); dots.appendChild(d); }
+    function paint(){ Array.prototype.forEach.call(dots.children, function(d, k){ d.className = k === idx ? 'on' : ''; }); }
+    function go(k){ idx = (k + n) % n; track.scrollTo({left: idx * track.clientWidth, behavior: 'smooth'}); paint(); }
+    c.querySelector('.prev').addEventListener('click', function(){ go(idx - 1); });
+    c.querySelector('.next').addEventListener('click', function(){ go(idx + 1); });
+    var timer;
+    track.addEventListener('scroll', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ idx = Math.round(track.scrollLeft / track.clientWidth); paint(); }, 80);
+    }, {passive:true});
+    paint();
+  });
+})();
+</script>
+</body></html>
